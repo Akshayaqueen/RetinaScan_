@@ -3,13 +3,12 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# Allow overriding the writable-data location via env var (for a mounted disk in production)
 DATA_DIR = Path(os.environ.get("DATA_DIR", BASE_DIR))
 
 MODELS_DIR = BASE_DIR / "models"
-STATIC_DIR = BASE_DIR / "static"
-UPLOADS_DIR = DATA_DIR / "static" / "uploads"
-GRADCAM_DIR = DATA_DIR / "static" / "gradcam"
+STATIC_DIR = DATA_DIR / "static"
+UPLOADS_DIR = STATIC_DIR / "uploads"
+GRADCAM_DIR = STATIC_DIR / "gradcam"
 INSTANCE_DIR = DATA_DIR / "instance"
 TRAINING_DIR = BASE_DIR / "training"
 DATASET_DIR = TRAINING_DIR / "dataset"
