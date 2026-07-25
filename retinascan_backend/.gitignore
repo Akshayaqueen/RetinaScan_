@@ -1,0 +1,18 @@
+# virtual envs
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# instance DB
+instance/
+
+# runtime-generated images
+static/uploads/
+static/gradcam/
+
+# training data (downloaded from Kaggle, not committed)
+training/dataset/
+
+# large model files
+models/*.keras

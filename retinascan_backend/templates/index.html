@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}New Scan &middot; RetinaScan AI{% endblock %}
+
+{% block content %}
+  <h1>New Retinal Scan</h1>
+
+  {% if not models_ready %}
+    <div class="flash flash-warning">
+      The AI models are not loaded yet, so scanning is disabled. Train the Stage-1
+      model (<code>training/train_disease_model.py</code>) and restart the app.
+      <br><small>{{ models_error }}</small>
+    </div>
+  {% endif %}
+
+  <form class="card" action="{{ url_for('scan') }}" method="post" enctype="multipart/form-data">
+    <h2>Patient Details</h2>
+    <div class="grid">
+      <label>Name*
+        <input type="text" name="name" value="{{ form.name or '' }}" required>
+      </label>
+      <label>Patient ID / MRN*
+        <input type="text" name="mrn" value="{{ form.mrn or '' }}" required>
+      </label>
+      <label>Age
+        <input type="number" name="age" min="0" max="120" value="{{ form.age or '' }}">
+      </label>
+      <label>Gender
+        <select name="gender">
+          <option value="">&mdash;</option>
+          {% for g in genders %}
+            <option value="{{ g }}" {{ 'selected' if form.gender == g else '' }}>{{ g }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Contact (phone / email)
+        <input type="text" name="contact" value="{{ form.contact or '' }}">
+      </label>
+    </div>
+    <label>Notes / symptoms
+      <textarea name="notes" rows="2">{{ form.notes or '' }}</textarea>
+    </label>
+
+    <h2>Fundus Image</h2>
+    <label class="file-label">Retinal image (.jpg / .jpeg / .png, max 10 MB)
+      <input type="file" name="image" accept=".jpg,.jpeg,.png" id="imageInput" {{ 'required' if models_ready else 'disabled' }}>
+    </label>
+    <img id="preview" class="preview" alt="" style="display:none">
+
+    <button type="submit" class="btn primary" {{ 'disabled' if not models_ready else '' }}>
+      Analyze
+    </button>
+    <p class="hint">Analysis runs locally and may take a couple of seconds.</p>
+  </form>
+
+  <script>
+    // The only JS in the app: preview the chosen image before upload.
+    const input = document.getElementById('imageInput');
+    const preview = document.getElementById('preview');
+    if (input) {
+      input.addEventListener('change', function () {
+        const file = this.files && this.files[0];
+        if (file) {
+          preview.src = URL.createObjectURL(file);
+          preview.style.display = 'block';
+        } else {
+          preview.style.display = 'none';
+        }
+      });
+    }
+  </script>
+{% endblock %}

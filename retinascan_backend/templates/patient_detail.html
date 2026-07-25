@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.name }} &middot; RetinaScan AI{% endblock %}
+
+{% block content %}
+  <h1>{{ patient.name }}</h1>
+
+  <div class="card">
+    <table class="kv">
+      <tr><th>MRN</th><td>{{ patient.mrn }}</td></tr>
+      <tr><th>Age</th><td>{{ patient.age if patient.age is not none else '-' }}</td></tr>
+      <tr><th>Gender</th><td>{{ patient.gender or '-' }}</td></tr>
+      <tr><th>Contact</th><td>{{ patient.contact or '-' }}</td></tr>
+      <tr><th>Added</th><td>{{ patient.created_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>
+    </table>
+  </div>
+
+  <h2>Scan History ({{ patient.reports|length }})</h2>
+  {% if patient.reports %}
+    <table class="data-table">
+      <thead>
+        <tr><th>Date</th><th>Result</th><th>Confidence</th><th>Severity</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for r in patient.reports %}
+          <tr>
+            <td>{{ r.scan_date.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ r.stage1_disease }}</td>
+            <td>{{ '%.1f'|format(r.stage1_confidence * 100) }}%</td>
+            <td>{{ r.dr_severity or '-' }}</td>
+            <td><a href="{{ url_for('view_report', report_id=r.id) }}">View</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="empty">No scans recorded for this patient.</p>
+  {% endif %}
+{% endblock %}

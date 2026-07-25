@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RetinaScan AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">&#128065;</span>
+      <a href="{{ url_for('index') }}">RetinaScan AI</a>
+    </div>
+    <nav>
+      <a href="{{ url_for('index') }}">New Scan</a>
+      <a href="{{ url_for('patients') }}">Patients</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for category, msg in messages %}
+            <div class="flash flash-{{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <p>RetinaScan AI &mdash; AI-assisted retinal screening. Not a substitute for a
+       qualified ophthalmologist.</p>
+  </footer>
+</body>
+</html>

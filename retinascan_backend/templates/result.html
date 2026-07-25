@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Result &middot; RetinaScan AI{% endblock %}
+
+{% block content %}
+  <div class="result-head">
+    <h1>Screening Result</h1>
+    <a class="btn primary" href="{{ url_for('report_pdf', report_id=report.id) }}">Download PDF</a>
+  </div>
+
+  <div class="card">
+    <div class="result-primary">
+      <span class="disease-badge disease-{{ report.stage1_disease|lower }}">
+        {{ report.stage1_disease }}
+      </span>
+      <span class="confidence">{{ '%.1f'|format(report.stage1_confidence * 100) }}% confidence</span>
+    </div>
+
+    {% if report.dr_severity %}
+      <div class="severity-box">
+        <strong>Diabetic Retinopathy severity:</strong>
+        {{ report.dr_severity }}
+        <span class="confidence">
+          ({{ '%.1f'|format(report.dr_severity_confidence * 100) }}% confidence)
+        </span>
+      </div>
+    {% endif %}
+
+    <div class="images">
+      <figure>
+        <img src="{{ url_for('static', filename=report.image_path) }}" alt="Fundus image">
+        <figcaption>Uploaded fundus</figcaption>
+      </figure>
+      {% if report.gradcam_path %}
+        <figure>
+          <img src="{{ url_for('static', filename=report.gradcam_path) }}" alt="Grad-CAM">
+          <figcaption>Grad-CAM (disease)</figcaption>
+        </figure>
+      {% endif %}
+      {% if report.dr_gradcam_path %}
+        <figure>
+          <img src="{{ url_for('static', filename=report.dr_gradcam_path) }}" alt="Grad-CAM severity">
+          <figcaption>Grad-CAM (severity)</figcaption>
+        </figure>
+      {% endif %}
+    </div>
+
+    <h2>Recommendation</h2>
+    {% for para in report.recommendation.split('\n\n') %}
+      <p>{{ para }}</p>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h2>Patient</h2>
+    <table class="kv">
+      <tr><th>Name</th><td>{{ patient.name }}</td></tr>
+      <tr><th>MRN</th><td>{{ patient.mrn }}</td></tr>
+      <tr><th>Age</th><td>{{ patient.age if patient.age is not none else '-' }}</td></tr>
+      <tr><th>Gender</th><td>{{ patient.gender or '-' }}</td></tr>
+      <tr><th>Contact</th><td>{{ patient.contact or '-' }}</td></tr>
+      <tr><th>Scan date</th><td>{{ report.scan_date.strftime('%Y-%m-%d %H:%M') }}</td></tr>
+      {% if report.notes %}<tr><th>Notes</th><td>{{ report.notes }}</td></tr>{% endif %}
+    </table>
+    <p><a href="{{ url_for('patient_detail', patient_id=patient.id) }}">View patient history &rarr;</a></p>
+  </div>
+{% endblock %}

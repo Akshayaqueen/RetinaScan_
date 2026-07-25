@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Patients &middot; RetinaScan AI{% endblock %}
+
+{% block content %}
+  <h1>Patients</h1>
+
+  {% if patients %}
+    <table class="data-table">
+      <thead>
+        <tr><th>MRN</th><th>Name</th><th>Age</th><th>Gender</th><th>Scans</th><th>Added</th></tr>
+      </thead>
+      <tbody>
+        {% for p in patients %}
+          <tr>
+            <td><a href="{{ url_for('patient_detail', patient_id=p.id) }}">{{ p.mrn }}</a></td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.age if p.age is not none else '-' }}</td>
+            <td>{{ p.gender or '-' }}</td>
+            <td>{{ p.reports|length }}</td>
+            <td>{{ p.created_at.strftime('%Y-%m-%d') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="empty">No patients yet. <a href="{{ url_for('index') }}">Run a scan</a> to add one.</p>
+  {% endif %}
+{% endblock %}

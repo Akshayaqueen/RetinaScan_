@@ -1,0 +1,13 @@
+flask==3.0.3
+flask-sqlalchemy==3.1.1
+flask-cors==5.0.0
+# TensorFlow 2.17 bundles Keras 3.4, needed to load the DR severity model
+# (saved with Keras 3.3.3). Keras 3 shares the tf.keras API this app uses.
+tensorflow==2.17.0
+keras==3.4.1
+numpy==1.26.4
+opencv-python==4.10.0.84
+pillow==10.4.0
+matplotlib==3.9.2
+scikit-learn==1.5.2
+reportlab==4.2.2

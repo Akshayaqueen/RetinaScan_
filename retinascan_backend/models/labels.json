@@ -1,0 +1,14 @@
+{
+  "classes": [
+    "Cataract",
+    "Diabetic",
+    "Glaucoma",
+    "Normal"
+  ],
+  "source_dirs": [
+    "cataract",
+    "diabetic_retinopathy",
+    "glaucoma",
+    "normal"
+  ]
+}
