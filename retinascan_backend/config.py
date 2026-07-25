@@ -31,6 +31,9 @@ SQLALCHEMY_DATABASE_URI = os.environ.get(
 )
 SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-FRONTEND_ORIGINS = os.environ.get(
-    "FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
-).split(",")
+FRONTEND_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://retina-scan-git-main-bakshayacse2024-8178s-projects.vercel.app",
+    "https://retina-scan-yqswc7obn-bakshayacse2024-8178s-projects.vercel.app",
+]
